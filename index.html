@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mujeres del Futuro - Código Puro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --color-primary: #ec4899; /* Rosa fuerte */
+            --color-secondary: #8b5cf6; /* Morado */
+            --color-gradient: linear-gradient(90deg, #ec4899, #8b5cf6); /* Gradiente principal */
+            --color-gradient-light: linear-gradient(135deg, #fce4ec, #fff); /* Degradado suave */
+            --bg-light: #fff;
+            --bg-dark: #312e81; /* Morado oscuro para footer */
+            --bg-pink-section: #fef0f8; /* Rosa muy claro */
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: #fff;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shapeFloat {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-5deg); }
+        }
+
+        @keyframes barGrow {
+            0% { height: 0; }
+            100% { height: var(--final-height); }
+        }
+
+        /* --- GENERALES Y ESTRUCTURA --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-light-pink {
+            background-color: var(--bg-pink-section);
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 60px;
+            background-image: var(--color-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mission-text {
+            text-align: center; 
+            max-width: 800px; 
+            margin: 0 auto 50px auto; 
+            font-size: 1.1em;
+        }
+
+        /* --- BOTONES Y ENLACES --- */
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 15px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--color-gradient);
+            color: var(--text-light);
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .card-icon {
+            font-size: 2em;
+            color: var(--text-light);
+            background: var(--color-gradient);
+            padding: 15px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            background: var(--bg-light);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.7em;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo i {
+            font-size: 1.2em;
+            margin-right: 5px;
+            background-image: var(--color-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .btn-join {
+            margin-left: 30px;
+            padding: 10px 20px;
+            font-size: 0.95em;
+            border-radius: 25px;
+            background: var(--color-gradient);
+            color: var(--text-light);
+        }
+
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8em;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 120px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            max-width: 50%;
+        }
+
+        .tagline {
+            color: var(--color-secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5em;
+            color: var(--text-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* === CSS ART: REPRESENTACIÓN ABSTRACTA (HERO) === */
+        .hero-art-container {
+            width: 45%;
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--bg-pink-section);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .css-shape {
+            position: absolute;
+            background: var(--color-gradient);
+            border-radius: 50%;
+            opacity: 0.6;
+            filter: blur(50px);
+            animation: shapeFloat 6s ease-in-out infinite;
+        }
+
+        .shape-large {
+            width: 250px;
+            height: 250px;
+            top: 50px;
+            left: 20px;
+            transform: rotate(10deg);
+        }
+
+        .shape-medium {
+            width: 150px;
+            height: 150px;
+            bottom: 30px;
+            right: 50px;
+            background: var(--color-secondary);
+            animation-delay: 2s;
+        }
+
+        .shape-small {
+            width: 80px;
+            height: 80px;
+            top: 150px;
+            right: 20px;
+            background: var(--color-primary);
+            animation-delay: 4s;
+        }
+
+        .art-icon {
+            font-size: 8em;
+            color: var(--text-dark);
+            opacity: 0.2;
+            z-index: 10;
+        }
+        /* ============================================== */
+
+
+        /* --- CARDS & SERVICIOS --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--color-secondary);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-service {
+            text-align: left;
+            border-top: 5px solid var(--color-primary);
+        }
+
+        .card-service ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+
+        .card-service ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .card-service ul li::before {
+            content: "\f00c"; 
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--color-secondary);
+            font-size: 0.9em;
+        }
+
+        .btn-more {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--color-secondary);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--color-secondary);
+            transition: all 0.3s;
+        }
+
+        /* --- HISTORIA Y ARTE --- */
+        .history-content {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .history-text {
+            flex: 1;
+        }
+
+        .stats-mini-grid {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .stats-mini-grid h4 {
+            font-size: 2.5em;
+            color: var(--color-primary);
+        }
+
+        /* === CSS ART: GRÁFICO DE CRECIMIENTO (HISTORIA) === */
+        .history-art-container {
+            flex: 1;
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-art-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--color-primary);
+        }
+
+        .bar {
+            width: 30px;
+            background: var(--color-gradient);
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+            animation: barGrow 1.5s ease-out forwards; 
+        }
+
+        .bar-a { --final-height: 50%; animation-delay: 0.1s; }
+        .bar-b { --final-height: 85%; animation-delay: 0.3s; }
+        .bar-c { --final-height: 60%; animation-delay: 0.5s; }
+        .bar-d { --final-height: 95%; animation-delay: 0.7s; }
+
+        .art-icon-sm {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2em;
+            background-image: var(--color-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shapeFloat 4s ease-in-out infinite reverse;
+        }
+        /* ================================================= */
+
+        /* --- HISTORIAS DE ÉXITO --- */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .story-card {
+            padding: 30px;
+            text-align: center;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-card h4 {
+            color: var(--color-primary);
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .story-card p.role {
+            font-size: 0.9em;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .story-card blockquote {
+            font-style: italic;
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.4;
+            border-left: 3px solid var(--color-secondary);
+            padding-left: 10px;
+            margin: 0 auto;
+        }
+
+        /* === CSS ART: PLACEHOLDER DE PERFIL === */
+        .profile-art {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            background: var(--color-secondary);
+            border: 5px solid var(--color-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-art::before { /* Cabeza */
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--text-light);
+            border-radius: 50%;
+            top: 15px;
+            left: 25px;
+        }
+
+        .profile-art::after { /* Cuerpo/Hombros */
+            content: '';
+            position: absolute;
+            width: 90px;
+            height: 40px;
+            background: var(--text-light);
+            border-radius: 50% 50% 0 0;
+            bottom: 0;
+            left: 5px;
+        }
+
+        .profile-alt {
+            background: var(--color-primary);
+            border-color: var(--color-secondary);
+        }
+        /* ====================================== */
+
+        .cta-bottom {
+            background: var(--color-gradient);
+            color: var(--text-light);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-bottom h3 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .cta-bottom p {
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+
+        /* --- CONTACTO (Diseño Asimétrico) --- */
+        .contact-content-wrapper {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            background: var(--bg-light);
+        }
+
+        /* Columna de Formulario */
+        .contact-form-container {
+            padding: 40px;
+        }
+
+        .contact-form-container h4 {
+            text-align: left;
+            margin-bottom: 25px;
+            color: var(--color-primary);
+            font-size: 1.8em;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-row input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-row input:focus, .form-row textarea:focus {
+            border-color: var(--color-secondary);
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-send {
+            display: block;
+            width: 100%;
+            background: var(--color-gradient);
+            color: var(--text-light);
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Columna de Información (Fondo de color) */
+        .contact-info-column {
+            background: var(--color-gradient);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: var(--text-light);
+        }
+
+        .contact-info-column h3 {
+            color: var(--text-light);
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: flex-start;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .contact-card i {
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-card h5 {
+            font-weight: 600;
+        }
+
+        .contact-card p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .urgent-help {
+            color: var(--text-light);
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+        }
+
+        .urgent-help a {
+            color: var(--text-light);
+            transition: color 0.3s;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-dark);
+            color: #ccc;
+            padding: 50px 0 20px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-about {
+            max-width: 350px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about .logo {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .footer-about .logo i {
+            background-image: var(--color-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background: unset; 
+            -webkit-text-fill-color: unset;
+        }
+
+        .footer-section h4 {
+            color: var(--text-light);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        /* --- MEDIA QUERIES (OPTIMIZACIÓN MÓVIL) --- */
+
+        @media screen and (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                max-width: 100%;
+                margin-bottom: 50px;
+            }
+            .hero-art-container {
+                width: 100%;
+                height: 350px;
+            }
+            .history-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .history-art-container {
+                margin-bottom: 30px;
+                order: -1;
+            }
+            .stats-mini-grid {
+                justify-content: center;
+            }
+            .contact-content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .contact-info-column {
+                order: 1; 
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px; 
+                left: 0;
+                background-color: var(--bg-light);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                padding: 10px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a {
+                margin: 5px 0;
+                padding: 10px 20px;
+            }
+            .nav-links a.btn-join {
+                margin: 10px 20px;
+                text-align: center;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            /* Títulos */
+            .section-title {
+                font-size: 2.2em; /* Reducido para no desbordar */
+                margin-bottom: 40px;
+            }
+            .hero-text h1 {
+                font-size: 2.5em; /* Reducido el título principal */
+            }
+            
+            /* Contenedor de contacto (para evitar apretujamiento) */
+            .contact-form-container {
+                padding: 30px 15px; /* Más padding horizontal en lugar de 40px */
+            }
+            .contact-info-column {
+                 padding: 30px 20px; /* Reducido el padding de la columna de info */
+            }
+
+            /* Filas de formulario */
+            .form-row {
+                flex-direction: column;
+                gap: 10px; /* Reducido el gap */
+            }
+
+            /* Servicios y Historias */
+            .stories-grid, .cards-grid {
+                grid-template-columns: 1fr; /* Una columna para todo */
+            }
+            
+            /* Footer */
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-section {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .footer-about {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#inicio" class="logo"><i class="fas fa-gem"></i> Mujeres del Futuro</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotras">Nosotras</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#impacto">Impacto</a></li>
+                <li><a href="#contacto" class="btn-join">Únete</a></li>
+            </ul>
+            <i class="fas fa-bars menu-toggle"></i>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <p class="tagline">Empoderamiento Femenino</p>
+                    <h1>Transformando Vidas, Construyendo el Futuro.</h1>
+                    <p>Un espacio seguro donde las mujeres encuentran apoyo, crecimiento personal y oportunidades para construir un futuro brillante.</p>
+                    
+                    <div class="hero-cta">
+                        <a href="#servicios" class="btn btn-primary">Ver Programas →</a>
+                        <a href="#contacto" class="btn btn-secondary">Solicitar Apoyo</a>
+                    </div>
+                </div>
+                
+                <div class="hero-art-container">
+                    <div class="css-shape shape-large"></div>
+                    <div class="css-shape shape-medium"></div>
+                    <div class="css-shape shape-small"></div>
+                    <i class="fas fa-female art-icon"></i>
+                </div>
+            </div>
+        </section>
+        
+        <section id="nosotras" class="mission-section">
+            <div class="container">
+                <h2 class="section-title">Nuestra Misión y Valores</h2>
+                <p class="mission-text">
+                    En Mujeres del Futuro, creemos que cada mujer tiene el potencial de transformar su vida. Trabajamos incansablemente para brindar las herramientas y oportunidades necesarias.
+                </p>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <i class="fas fa-hand-holding-heart card-icon"></i>
+                        <h4>Empatía y Apoyo</h4>
+                        <p>Creamos un ambiente seguro donde cada mujer se siente escuchada y valorada.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-users card-icon"></i>
+                        <h4>Comunidad Unida</h4>
+                        <p>Fomentamos la sororidad y el apoyo mutuo entre todas las participantes.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-chart-line card-icon"></i>
+                        <h4>Crecimiento Integral</h4>
+                        <p>Programas que abordan todas las dimensiones del bienestar femenino.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-star card-icon"></i>
+                        <h4>Excelencia</h4>
+                        <p>Nos comprometemos con la calidad y el impacto positivo en cada iniciativa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="history-section section-light-pink">
+            <div class="container history-content">
+                <div class="history-art-container">
+                    <div class="bar bar-a" style="--final-height: 50%;"></div>
+                    <div class="bar bar-b" style="--final-height: 85%;"></div>
+                    <div class="bar bar-c" style="--final-height: 60%;"></div>
+                    <div class="bar bar-d" style="--final-height: 95%;"></div>
+                    <i class="fas fa-rocket art-icon-sm"></i>
+                </div>
+                
+                <div class="history-text">
+                    <h3>Nuestra Trayectoria</h3>
+                    <p>Fundada en 2016, Mujeres del Futuro nació de la visión de un grupo de mujeres comprometidas con el cambio social en México. A lo largo de estos años, hemos crecido hasta convertirnos en una red de apoyo que abarca desde talleres de desarrollo personal hasta programas de capacitación laboral.</p>
+                    <div class="stats-mini-grid">
+                        <div class="stat-item"><h4>500+</h4><p>Mujeres Apoyadas</p></div>
+                        <div class="stat-item"><h4>8+</h4><p>Años de Historia</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <p class="mission-text">Ofrecemos una amplia gama de servicios diseñados específicamente para atender las necesidades de las mujeres mexicanas...</p>
+                
+                <div class="cards-grid grid-3">
+                    <div class="card card-service">
+                        <i class="fas fa-book-open card-icon"></i>
+                        <h4>Educación y Capacitación</h4>
+                        <p>Talleres de alfabetización, habilidades digitales y desarrollo profesional.</p>
+                        <ul><li>Cursos de computación</li><li>Talleres de liderazgo</li></ul>
+                        <a href="#contacto" class="btn-more">Ver Módulos</a>
+                    </div>
+                    <div class="card card-service">
+                        <i class="fas fa-briefcase card-icon"></i>
+                        <h4>Inserción Laboral</h4>
+                        <p>Programas de empleabilidad y emprendimiento para la independencia económica.</p>
+                        <ul><li>Bolsa de trabajo</li><li>Asesoría empresarial</li></ul>
+                        <a href="#contacto" class="btn-more">Ver Oportunidades</a>
+                    </div>
+                    <div class="card card-service">
+                        <i class="fas fa-brain card-icon"></i>
+                        <h4>Apoyo Psicológico</h4>
+                        <p>Acompañamiento emocional y terapias especializadas para el bienestar mental.</p>
+                        <ul><li>Terapias individuales</li><li>Grupos de apoyo</li></ul>
+                        <a href="#contacto" class="btn-more">Solicitar Terapia</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impacto" class="impact-section">
+            <div class="container">
+                <h2 class="section-title">Historias que Inspiran</h2>
+                
+                <div class="stories-grid">
+                    <div class="story-card">
+                        <div class="profile-art"></div>
+                        <h4>Sofía R.</h4>
+                        <p class="role">Emprendedora</p>
+                        <blockquote>"Pude iniciar mi propio negocio gracias al apoyo y capacitación..."</blockquote>
+                    </div>
+                    <div class="story-card">
+                         <div class="profile-art profile-alt"></div>
+                        <h4>Elena M.</h4>
+                        <p class="role">Profesional en Tecnología</p>
+                        <blockquote>"Los talleres de habilidades digitales me abrieron las puertas a un mundo nuevo..."</blockquote>
+                    </div>
+                    <div class="story-card">
+                         <div class="profile-art"></div>
+                        <h4>Carmen L.</h4>
+                        <p class="role">Líder Comunitaria</p>
+                        <blockquote>"Encontré mi voz y mi propósito. Ahora ayudo a otras mujeres a descubrir su potencial..."</blockquote>
+                    </div>
+                </div>
+                
+                <div class="cta-bottom">
+                    <h3>Tu Historia de Éxito es la Próxima.</h3>
+                    <p>Únete a nuestra comunidad y sé parte del cambio.</p>
+                    <a href="#contacto" class="btn btn-primary">Únete Ahora</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contacto" class="contact-section section-light-pink">
+            <div class="container">
+                <h2 class="section-title">Contáctanos</h2>
+                
+                <div class="contact-content-wrapper">
+                    <div class="contact-form-container">
+                        <h4>Envíanos un Mensaje</h4>
+                        <form id="contactForm" action="https://formspree.io/f/xqaypjyw" method="POST"> 
+                            <div class="form-row">
+                                <input type="text" name="nombre" placeholder="Tu Nombre Completo *" required>
+                                <input type="tel" name="telefono" placeholder="Tu Teléfono" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="email" name="_replyto" placeholder="Tu Correo Electrónico *" required>
+                            </div>
+                            <div class="form-row">
+                                <textarea name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn" class="btn-send">Enviar Mensaje <i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info-column">
+                        <div class="info-top">
+                            <h3>Información de Contacto</h3>
+                            <div class="contact-info-list">
+                                <div class="contact-card">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div><h5>Ubicación</h5><p>C 1 # Mz 19 LT 25, Iztacalco, CDMX</p></div>
+                                </div>
+                                <div class="contact-card">
+                                    <i class="fas fa-phone"></i>
+                                    <div><h5>Teléfono</h5><p>+52 6635383266</p></div>
+                                </div>
+                                <div class="contact-card">
+                                    <i class="fas fa-envelope"></i>
+                                    <div><h5>Email</h5><p>info@mujeresdelfuturo.mx</p></div>
+                                </div>
+                                <div class="contact-card">
+                                    <i class="fas fa-clock"></i>
+                                    <div><h5>Horarios</h5><p>Lun-Vie: 9:00 - 18:00</p></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="urgent-help">
+                            <h4>¿Necesitas Ayuda Urgente?</h4>
+                            <p>Contamos con líneas de atención 24/7.</p>
+                            <a href="tel:+526635383266"><i class="fas fa-phone-volume"></i> Línea de Crisis</a>
+                            <a href="https://wa.me/5216635383266" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-about">
+                <a href="#inicio" class="logo"><i class="fas fa-gem"></i> Mujeres del Futuro</a>
+                <p>Empoderando a las mujeres mexicanas para construir un futuro más brillante.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Servicios</h4>
+                <ul><li><a href="#servicios">Educación</a></li><li><a href="#servicios">Inserción Laboral</a></li></ul>
+            </div>
+            <div class="footer-section">
+                <h4>Recursos</h4>
+                <ul><li><a href="#">Blog</a></li><li><a href="#impacto">Testimonios</a></li></ul>
+            </div>
+            <div class="footer-section">
+                <h4>Organización</h4>
+                <ul><li><a href="#nosotras">Sobre Nosotras</a></li><li><a href="#contacto">Voluntariado</a></li></ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            &copy; 2025 Mujeres del Futuro. Todos los derechos reservados.
+        </div>
+    </footer>
+    
+    <script>
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const whatsappUrl = "https://wa.me/5216635383266";
+
+        // Función que maneja el envío del formulario y la redirección.
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault(); // Previene la redirección inmediata del navegador
+            
+            submitBtn.innerHTML = 'Enviando...'; // Cambia texto del botón
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+            
+            try {
+                // Envía los datos a Formspree en segundo plano
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Si Formspree confirma el éxito (status 200), redirige a WhatsApp
+                    alert('¡Mensaje enviado con éxito! Serás redirigida a WhatsApp para recibir apoyo instantáneo.');
+                    window.location.href = whatsappUrl;
+                } else {
+                    // Manejo de errores de Formspree
+                    alert('Ocurrió un error al enviar el mensaje. Por favor, inténtalo de nuevo.');
+                }
+            } catch (error) {
+                // Manejo de errores de red
+                alert('Ocurrió un error de conexión. Por favor, revisa tu internet e inténtalo de nuevo.');
+            } finally {
+                submitBtn.innerHTML = 'Enviar Mensaje <i class="fas fa-paper-plane"></i>'; 
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Lógica del menú móvil (se mantiene)
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                menuToggle.classList.toggle('fa-bars');
+                menuToggle.classList.toggle('fa-times');
+            });
+            
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 992) {
+                        navLinks.classList.remove('active');
+                        menuToggle.classList.remove('fa-times');
+                        menuToggle.classList.add('fa-bars');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
